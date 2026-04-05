@@ -1,0 +1,78 @@
+<template>
+    <div class="slds-p-around_medium">
+
+        <lightning-input
+            label="Account Name"
+            value={name}
+            onchange={handleNameInput}
+            placeholder="Search by name">
+        </lightning-input>
+
+        <div class="slds-m-top_small industry-wrapper">
+            <lightning-input
+                label="Industry"
+                value={industry}
+                onchange={handleIndustryInput}
+                placeholder="Start typing to see suggestions"
+                autocomplete="off">
+            </lightning-input>
+            <template lwc:if={showSuggestions}>
+                <ul class="suggestions-dropdown" role="listbox">
+                    <template for:each={suggestions} for:item="s">
+                        <li key={s}
+                            class="suggestion-item"
+                            role="option"
+                            data-value={s}
+                            onclick={selectIndustry}>
+                            {s}
+                        </li>
+                    </template>
+                </ul>
+            </template>
+        </div>
+
+        <div class="slds-grid slds-gutters slds-m-top_small">
+            <div class="slds-col">
+                <lightning-input type="date" label="Created From" value={createdFrom} onchange={handleDateFrom}></lightning-input>
+            </div>
+            <div class="slds-col">
+                <lightning-input type="date" label="Created To" value={createdTo} onchange={handleDateTo}></lightning-input>
+            </div>
+            <div class="slds-col">
+                <lightning-combobox
+                    label="Active Status"
+                    value={activeStatus}
+                    options={activeOptions}
+                    onchange={handleActiveChange}>
+                </lightning-combobox>
+            </div>
+        </div>
+
+        <div class="slds-m-top_small">
+            <lightning-button variant="brand" label="Search" onclick={doSearch}></lightning-button>
+            <lightning-button class="slds-m-left_x-small" variant="neutral" label="Clear" onclick={clearFilters}></lightning-button>
+        </div>
+
+        <div class="slds-m-top_medium">
+            <template lwc:if={hasRecords}>
+                <lightning-datatable
+                    data={records}
+                    columns={columns}
+                    key-field="Id"
+                    hide-checkbox-column>
+                </lightning-datatable>
+                <div class="slds-m-top_small slds-grid slds-align_absolute-center slds-grid_vertical-align-center">
+                    <lightning-button label="Previous" onclick={prevPage} disabled={isPrevDisabled}></lightning-button>
+                    <div class="slds-p-horizontal_small slds-text-body_small">Page {page} of {totalPages} ({totalSize} records)</div>
+                    <lightning-button label="Next" onclick={nextPage} disabled={isNextDisabled}></lightning-button>
+                </div>
+            </template>
+            <template lwc:if={showNoResults}>
+                <div class="slds-m-top_medium slds-text-align_center slds-text-color_weak">
+                    No accounts found matching your search criteria.
+                </div>
+            </template>
+        </div>
+
+    </div>
+</template>

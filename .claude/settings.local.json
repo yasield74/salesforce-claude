@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sf config:*)",
+      "Bash(sf apex:*)",
+      "Bash(sf project:*)"
+    ]
+  }
+}

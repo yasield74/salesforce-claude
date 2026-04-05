@@ -1,0 +1,13 @@
+{
+  "packageDirectories": [
+    {
+      "path": "force-app",
+      "default": true
+    }
+  ],
+  "name": "salesforce-claude",
+  "namespace": "",
+  "sfdcLoginUrl": "https://playful-wolf-nywccc-dev-ed.trailblaze.my.salesforce.com/",
+  "sourceApiVersion": "66.0",
+  "defaultLwcLanguage": "javascript"
+}
